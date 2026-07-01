@@ -1,0 +1,207 @@
+/* ==========================================================================
+   PHOENIX DESIGN SYSTEM — supplemental layer
+   --------------------------------------------------------------------------
+   Loaded once, AFTER base.css, from layout/theme.liquid.
+
+   Scope of this file (Global Design System only):
+     1. Brand design tokens (CSS custom properties) for reuse by future
+        Phoenix components.
+     2. The handful of brand rules Dawn's Theme Settings cannot express:
+        - exact primary-button hover colour (#D94F0D)
+        - brand font stacks (Inter / Manrope, with Arabic Cairo / IBM Plex)
+        - brand text-selection + rich-text link colours
+
+   Everything quantitative (palette, radii, shadows, spacing, card/button/
+   input styles) is driven by config/settings_data.json and stays fully
+   editable in the Theme Editor. Do NOT hard-code those values here.
+
+   Dawn's base.css and JS are intentionally left untouched for
+   update-tolerance. Keep this file additive and minimal.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS
+   Single source of truth for Phoenix-specific values consumed by custom
+   components built in later sessions. Colour tokens mirror the brand doc.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand palette */
+  --phoenix-primary: #f76416;
+  --phoenix-primary-hover: #d94f0d;
+  --phoenix-accent: #f9a825;
+
+  /* Text */
+  --phoenix-heading: #22262b;
+  --phoenix-body: #4b5563;
+  --phoenix-text-secondary: #6b7280;
+
+  /* Surfaces & lines */
+  --phoenix-background: #fafafa;
+  --phoenix-surface: #ffffff;
+  --phoenix-border: #e5e7eb;
+
+  /* Status */
+  --phoenix-success: #16a34a;
+  --phoenix-warning: #f59e0b;
+  --phoenix-error: #dc2626;
+
+  /* Radius scale (mirrors Theme Settings so custom components stay in sync) */
+  --phoenix-radius-button: 12px;
+  --phoenix-radius-input: 12px;
+  --phoenix-radius-card: 16px;
+  --phoenix-radius-image: 16px;
+  --phoenix-radius-pill: 999px;
+
+  /* Spacing scale for future Phoenix sections (section rhythm still comes
+     from Dawn section padding + spacing_sections in the Theme Editor). */
+  --phoenix-space-2xs: 0.4rem;
+  --phoenix-space-xs: 0.8rem;
+  --phoenix-space-sm: 1.6rem;
+  --phoenix-space-md: 2.4rem;
+  --phoenix-space-lg: 4rem;
+  --phoenix-space-xl: 6rem;
+  --phoenix-space-2xl: 8rem;
+
+  /* Typography — brand fonts preferred, gracefully falling back to the
+     Shopify-hosted font that Dawn loads via --font-*-family. When the brand
+     web-fonts are self-hosted later (see recommendations), they activate
+     automatically with no further code changes. */
+  --phoenix-font-body: "Inter", var(--font-body-family);
+  --phoenix-font-heading: "Manrope", "Inter", var(--font-heading-family);
+  --phoenix-font-arabic: "Cairo", "IBM Plex Sans Arabic", var(--font-body-family);
+}
+
+/* --------------------------------------------------------------------------
+   2. TYPOGRAPHY APPLICATION
+   Apply the brand font stacks. Heading vs body colour separation is handled
+   natively by Dawn (foreground at 100% for headings, 75% for body text), so
+   no colour overrides are needed here.
+   -------------------------------------------------------------------------- */
+body {
+  font-family: var(--phoenix-font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5 {
+  font-family: var(--phoenix-font-heading);
+}
+
+/* Arabic / RTL: swap the token values so both headings and body inherit the
+   Arabic stack automatically. Shopify sets [dir="rtl"] / lang on <html> for
+   the Arabic locale. */
+[lang^="ar"],
+[dir="rtl"] {
+  --phoenix-font-body: "Cairo", "IBM Plex Sans Arabic", var(--font-body-family);
+  --phoenix-font-heading: "Cairo", "IBM Plex Sans Arabic", var(--font-heading-family);
+}
+
+/* --------------------------------------------------------------------------
+   3. PRIMARY BUTTON HOVER
+   Dawn keeps the same fill on hover and only thickens the border. The brand
+   defines an explicit darker hover (#D94F0D). Scope this to the colour
+   schemes whose button fill is Phoenix orange (1, 2, 3) so schemes with a
+   white or dark button keep Dawn's native hover behaviour.
+   "Primary" = a .button with no --secondary / --tertiary modifier.
+   -------------------------------------------------------------------------- */
+.color-scheme-1 .button:not(.button--secondary):not(.button--tertiary):not([disabled]):not([aria-disabled="true"]):hover,
+.color-scheme-2 .button:not(.button--secondary):not(.button--tertiary):not([disabled]):not([aria-disabled="true"]):hover,
+.color-scheme-3 .button:not(.button--secondary):not(.button--tertiary):not([disabled]):not([aria-disabled="true"]):hover {
+  background-color: var(--phoenix-primary-hover);
+  transition: background-color 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   4. BRAND ACCENTS
+   Small, safe touches. Rich-text links only (avoids recolouring nav/footer
+   navigation, which are themed by their colour schemes). Focus styles are
+   deliberately left to Dawn to preserve accessibility contrast.
+   -------------------------------------------------------------------------- */
+::selection {
+  background-color: var(--phoenix-primary);
+  color: #ffffff;
+}
+
+.rte a:not(.button) {
+  color: var(--phoenix-primary);
+  text-underline-offset: 0.15em;
+}
+
+.rte a:not(.button):hover {
+  color: var(--phoenix-primary-hover);
+}
+
+/* --------------------------------------------------------------------------
+   5. PRODUCT — related-articles block (main-product `phoenix_article_links`)
+   New classes only (no Dawn rule competes), so this lives in the global sheet
+   rather than a separate product stylesheet. Reuses Dawn's .animate-arrow.
+   -------------------------------------------------------------------------- */
+.phoenix-article-links {
+  margin-top: 1.5rem;
+}
+
+.phoenix-article-links__heading {
+  margin-bottom: 1rem;
+}
+
+.phoenix-article-links__list > li + li {
+  margin-top: 0.8rem;
+}
+
+.phoenix-article-links__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. BREADCRUMBS (reusable snippet `breadcrumbs`) — new classes only
+   -------------------------------------------------------------------------- */
+.phoenix-breadcrumbs {
+  margin-bottom: 1.6rem;
+  font-size: 1.3rem;
+}
+
+.phoenix-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.phoenix-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.8;
+}
+
+.phoenix-breadcrumbs__item:not(:last-child)::after {
+  content: "/";
+  margin-inline-start: 0.8rem;
+  opacity: 0.5;
+}
+
+.phoenix-breadcrumbs__item[aria-current="page"] {
+  opacity: 1;
+  font-weight: 500;
+}
+
+.phoenix-breadcrumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.phoenix-breadcrumbs a:hover {
+  color: var(--phoenix-primary);
+}

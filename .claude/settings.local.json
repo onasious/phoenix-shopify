@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import json,io; d=json.load\\(io.open\\('config/settings_data.json',encoding='utf-8'\\)\\); print\\('JSON valid: settings_data.json'\\); print\\('top keys:', list\\(d.keys\\(\\)\\)\\); print\\('current type:', type\\(d['current']\\).__name__\\); print\\('presets preserved:', list\\(d['presets'].keys\\(\\)\\)\\); print\\('scheme-1 bg/button:', d['current']['color_schemes']['scheme-1']['settings']['background'], d['current']['color_schemes']['scheme-1']['settings']['button']\\); print\\('buttons_radius:', d['current']['buttons_radius'], '| card_style:', d['current']['card_style'], '| card_corner_radius:', d['current']['card_corner_radius']\\)\")",
+      "Bash(awk '{print $5, $9}')",
+      "Bash(python -)",
+      "Bash(xargs echo \"phoenix refs in liquid:\")",
+      "Bash(python -c \"import re,io,json; s=io.open\\('sections/main-article.liquid',encoding='utf-8'\\).read\\(\\); sch=json.loads\\(re.search\\(r'\\\\{%\\\\s*schema\\\\s*%\\\\}\\(.*?\\)\\\\{%\\\\s*endschema\\\\s*%\\\\}',s,re.S\\).group\\(1\\)\\); print\\('blocks:',[b['type'] for b in sch['blocks']]\\); print\\('settings:',[x.get\\('id'\\) for x in sch['settings'] if x.get\\('id'\\)]\\)\")",
+      "Bash(python -c \"import re,io,json; s=io.open\\('sections/main-blog.liquid',encoding='utf-8'\\).read\\(\\); sch=json.loads\\(re.search\\(r'\\\\{%\\\\s*schema\\\\s*%\\\\}\\(.*?\\)\\\\{%\\\\s*endschema\\\\s*%\\\\}',s,re.S\\).group\\(1\\)\\); print\\('settings:',[x.get\\('id'\\) for x in sch['settings'] if x.get\\('id'\\)]\\)\")"
+    ]
+  }
+}

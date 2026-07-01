@@ -1,0 +1,11 @@
+
+Primary Colors:
+Brand Color Palette
+•	Primary: #F76416 
+•	Primary Hover: #D94F0D 
+•	Accent: #F9A825 
+•	Heading Color: #22262B 
+•	Background: #FAFAFA 
+•	Surface/Card: #FFFFFF 
+•	Border: #E5E7EB 
+•	Secondary Text: #6B7280

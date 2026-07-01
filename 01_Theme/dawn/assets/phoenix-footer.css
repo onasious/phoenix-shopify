@@ -1,0 +1,120 @@
+/* ==========================================================================
+   PHOENIX FOOTER — supplemental, additive layer
+   --------------------------------------------------------------------------
+   Loaded from sections/footer.liquid IMMEDIATELY AFTER Dawn's
+   section-footer.css. That order matters: Dawn's footer CSS is loaded by the
+   section (in <body>), i.e. after the head-loaded phoenix-custom.css, so
+   footer overrides must live here to cascade correctly at equal specificity.
+
+   - Consumes Phoenix design tokens from phoenix-custom.css.
+   - New-class styles (contact, trust) + light refinements to Dawn's footer
+     spacing, hierarchy, navigation, newsletter, social and copyright.
+   - RTL-safe (logical properties); no Dawn base files edited; no JS.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SPACING & HEADING HIERARCHY
+   -------------------------------------------------------------------------- */
+.footer-block__heading {
+  font-family: var(--phoenix-font-heading);
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.6rem;
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   2. FOOTER NAVIGATION
+   -------------------------------------------------------------------------- */
+.footer-block--menu .list-menu__item--link {
+  padding-block: 0.5rem;
+  opacity: 0.8;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.footer-block--menu .list-menu__item--link:hover,
+.footer-block--menu .list-menu__item--link:focus-visible {
+  opacity: 1;
+  color: var(--phoenix-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. NEWSLETTER (presentation only — Dawn markup/behaviour reused)
+   -------------------------------------------------------------------------- */
+.footer-block__newsletter {
+  margin-bottom: 2.4rem;
+}
+
+.footer__newsletter .newsletter-form__field-wrapper {
+  max-width: 42rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. SOCIAL (presentation only — Dawn social-icons reused)
+   -------------------------------------------------------------------------- */
+.footer__list-social {
+  gap: 0.4rem;
+}
+
+.footer__list-social .list-social__link:hover .icon,
+.footer__list-social .list-social__link:focus-visible .icon {
+  color: var(--phoenix-primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. CONTACT BLOCK (new)
+   -------------------------------------------------------------------------- */
+.footer-block__contact .footer-contact__item {
+  margin-bottom: 0.9rem;
+  line-height: 1.55;
+}
+
+.footer-block__contact a {
+  text-underline-offset: 0.2em;
+}
+
+/* --------------------------------------------------------------------------
+   6. TRUST BLOCK (new)
+   -------------------------------------------------------------------------- */
+.footer-block__trust {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin: 0;
+}
+
+.footer-trust__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-trust__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.footer-trust__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.footer-trust__label {
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   7. COPYRIGHT / BOTTOM BAR
+   -------------------------------------------------------------------------- */
+.footer__content-bottom {
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.1);
+  margin-top: 1.5rem;
+}
+
+.footer__copyright {
+  line-height: 1.7;
+}

@@ -1,0 +1,159 @@
+/* ==========================================================================
+   PHOENIX HEADER ECOSYSTEM — supplemental, additive layer
+   --------------------------------------------------------------------------
+   Loaded (async, Dawn pattern) from sections/header.liquid.
+
+   Extends Dawn's existing announcement bar, header, desktop/mobile navigation,
+   predictive search and localization with premium spacing, visual hierarchy,
+   sticky elevation and larger mobile touch targets.
+
+   - Consumes Phoenix design tokens from phoenix-custom.css.
+   - Does NOT override Dawn base styles destructively and does NOT touch the
+     .header CSS grid (alignment stays Dawn-native).
+   - RTL-safe: uses logical properties + centre-origin transforms.
+   - Accessibility: Dawn focus states are preserved; hover cues are additive.
+   ========================================================================== */
+
+:root {
+  --phoenix-header-shadow: 0 6px 24px rgba(34, 38, 43, 0.08);
+  --phoenix-header-shadow-strong: 0 10px 30px rgba(34, 38, 43, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   1. ANNOUNCEMENT BAR
+   -------------------------------------------------------------------------- */
+.announcement-bar__message {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.announcement-bar__link {
+  gap: 0.6rem;
+}
+
+@media screen and (max-width: 749px) {
+  .announcement-bar__message {
+    font-size: 1.3rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. HEADER LAYOUT & STICKY ELEVATION
+   (grid alignment left to Dawn; only spacing + elevation are refined)
+   -------------------------------------------------------------------------- */
+.header__icons {
+  gap: 0.2rem;
+  align-items: center;
+}
+
+/* Subtle elevation once the header is pinned while scrolling. Toggled by the
+   `header-wrapper--phoenix-shadow` class (Theme Editor: "Elevate on scroll"). */
+.shopify-section-header-sticky .header-wrapper--phoenix-shadow {
+  box-shadow: var(--phoenix-header-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   3. DESKTOP NAVIGATION — hierarchy + animated brand underline
+   Top-level items are those WITHOUT the `caption-large` class (submenu items
+   carry it), which keeps the underline off nested links.
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 990px) {
+  .header__inline-menu .header__menu-item:not(.caption-large) {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .header--phoenix-underline .header__inline-menu .header__menu-item:not(.caption-large) {
+    position: relative;
+  }
+
+  .header--phoenix-underline .header__inline-menu .header__menu-item:not(.caption-large)::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0.8rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--phoenix-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s ease;
+  }
+
+  .header--phoenix-underline .header__inline-menu .header__menu-item:not(.caption-large):hover::before,
+  .header--phoenix-underline .header__inline-menu .header__menu-item:not(.caption-large):focus-visible::before,
+  .header--phoenix-underline .header__inline-menu .header__menu-item:not(.caption-large)[aria-expanded="true"]::before,
+  .header--phoenix-underline .header__inline-menu .header__menu-item:not(.caption-large):has(.header__active-menu-item)::before {
+    transform: scaleX(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. DROPDOWN & MEGA-MENU PANELS — premium rounded, elevated surface
+   -------------------------------------------------------------------------- */
+.header__submenu.global-settings-popup,
+.mega-menu__content {
+  border-radius: var(--phoenix-radius-card);
+  box-shadow: var(--phoenix-header-shadow-strong);
+  border: 1px solid var(--phoenix-border);
+}
+
+.mega-menu__link:hover,
+.header__submenu .header__menu-item:hover {
+  color: var(--phoenix-primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. MOBILE MENU DRAWER — larger touch targets, clearer hierarchy
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 989px) {
+  .menu-drawer__menu-item {
+    min-height: 4.8rem;
+    padding-block: 1.4rem;
+    font-weight: 500;
+    align-items: center;
+  }
+
+  .menu-drawer__menu-item--active,
+  .menu-drawer__menu-item[aria-current] {
+    color: var(--phoenix-primary);
+  }
+
+  .menu-drawer__submenu .menu-drawer__menu-item {
+    font-weight: 400;
+  }
+
+  .menu-drawer__utility-links {
+    padding-block: 1.6rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. PREDICTIVE SEARCH — rounded, elevated results surface
+   -------------------------------------------------------------------------- */
+.predictive-search--header {
+  border-radius: 0 0 var(--phoenix-radius-card) var(--phoenix-radius-card);
+  box-shadow: var(--phoenix-header-shadow-strong);
+  border: 1px solid var(--phoenix-border);
+  border-top: 0;
+  overflow: hidden;
+}
+
+.predictive-search__item {
+  border-radius: 8px;
+}
+
+.predictive-search__item:hover,
+.predictive-search__item[aria-selected="true"] {
+  background-color: rgba(247, 100, 22, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   7. LOCALIZATION / LANGUAGE SWITCHER (bilingual-ready)
+   Structure ships enabled in the header; these rules only refine presentation
+   so it looks intentional the moment a second language/market is added.
+   -------------------------------------------------------------------------- */
+.header-localization .disclosure__button,
+.header-localization .localization-form__select {
+  border-radius: var(--phoenix-radius-input);
+}

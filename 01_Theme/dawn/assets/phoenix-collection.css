@@ -1,0 +1,96 @@
+/* ==========================================================================
+   PHOENIX COLLECTION — supplemental, additive layer
+   --------------------------------------------------------------------------
+   Loaded from sections/main-collection-banner.liquid, immediately after Dawn's
+   component-collection-hero.css, so the banner refinements cascade correctly
+   at equal specificity. Because the banner renders before the product grid,
+   these styles are also available to the grid's premium empty state.
+
+   Scope: banner hierarchy + educational introduction, and the premium empty
+   state. Filtering, sorting and product cards reuse Dawn + the Phoenix design
+   system unchanged (no overrides). Consumes tokens from phoenix-custom.css.
+   RTL-safe (logical properties); no JavaScript.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BANNER HIERARCHY
+   -------------------------------------------------------------------------- */
+.collection-hero__title {
+  font-family: var(--phoenix-font-heading);
+  margin-bottom: 1.2rem;
+}
+
+.collection-hero__description {
+  max-width: 70ch;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.collection-hero--with-image .collection-hero__description {
+  max-width: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. EDUCATIONAL INTRODUCTION
+   -------------------------------------------------------------------------- */
+.collection-hero__intro {
+  max-width: 70ch;
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.12);
+  line-height: 1.7;
+}
+
+.collection-hero__intro > :first-child {
+  margin-top: 0;
+}
+
+.collection-hero__intro > :last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. PREMIUM EMPTY STATE (genuinely empty collection)
+   -------------------------------------------------------------------------- */
+.collection--empty-phoenix {
+  text-align: center;
+}
+
+.phoenix-empty {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.phoenix-empty__title {
+  margin: 0;
+}
+
+.phoenix-empty__text {
+  color: rgba(var(--color-foreground), 0.75);
+  line-height: 1.7;
+}
+
+.phoenix-empty__text > :first-child {
+  margin-top: 0;
+}
+
+.phoenix-empty__text > :last-child {
+  margin-bottom: 0;
+}
+
+.phoenix-empty__button {
+  margin-top: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 749px) {
+  .phoenix-empty {
+    padding-block: 3rem 1.5rem;
+  }
+}
